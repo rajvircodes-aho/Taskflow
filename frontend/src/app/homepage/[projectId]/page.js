@@ -142,7 +142,8 @@ console.log(
     handleDeleteTask,
     fetchTasks,
     setTasks,
-    handleTaskChange
+    handleTaskChange,
+    handleUpdateTask
   } = useTask(projectId);
 
   useEffect(() => {
@@ -292,6 +293,7 @@ console.log(
         key={task._id}
         task={task}
         handleDeleteTask={handleDeleteTask}
+        handleUpdateTask={handleUpdateTask}
       />
 
     ))
@@ -345,6 +347,7 @@ console.log(
       key={task._id}
       task={task}
       handleDeleteTask={handleDeleteTask}
+      handleUpdateTask={handleUpdateTask}
     />
 
   ))
@@ -399,6 +402,7 @@ console.log(
       key={task._id}
       task={task}
       handleDeleteTask={handleDeleteTask}
+      handleUpdateTask={handleUpdateTask}
     />
 
   ))

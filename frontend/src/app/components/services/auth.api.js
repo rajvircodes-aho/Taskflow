@@ -154,6 +154,7 @@ export async function getTask(id) {
 
 
 export const updateTask = async(id, data)=>{
+    
    console.log("Sending:", data);
     const response = await axios.put(
         `http://localhost:5000/api/tasks/${id}`,

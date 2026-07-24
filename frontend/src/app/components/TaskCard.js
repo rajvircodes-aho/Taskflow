@@ -2,9 +2,14 @@
 
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
+import { useRouter } from "next/navigation";
 
 
-export default function TaskCard({ task, handleDeleteTask }) {
+
+
+
+
+export default function TaskCard({ task, handleDeleteTask , handleUpdateTask }) {
   const {
     attributes,
     listeners,
@@ -19,6 +24,7 @@ export default function TaskCard({ task, handleDeleteTask }) {
     transform: CSS.Transform.toString(transform),
     transition,
   };
+    const router = useRouter();
 
   return (
     <div
@@ -32,12 +38,18 @@ export default function TaskCard({ task, handleDeleteTask }) {
 
       <p>{task.description}</p>
 
-      <button
+      <button className="bg-red-700 m-2"
         onPointerDown={(e) => e.stopPropagation()}
   onClick={() => handleDeleteTask(task._id)}
       >
         Delete
       </button>
+      <button
+      className="bg-red-700 m-2"
+        onPointerDown={(e) => e.stopPropagation()}
+   onClick={() =>
+    router.push(`/homepage/${task.project}/edittask/${task._id}`)
+  }>Update</button>
     </div>
   );
 }

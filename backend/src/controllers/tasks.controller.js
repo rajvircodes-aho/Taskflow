@@ -5,7 +5,7 @@ async function createTask(req, res) {
     try {
 
         const { title, description, project } = req.body;
-
+const count = await Task.countDocuments({ project });
         const task = await Task.create({
             title,
             description,

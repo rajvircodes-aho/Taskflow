@@ -50,32 +50,35 @@ export const useTask = (projectId) => {
     };
 
     const handleUpdateTask = async (
-        taskId,
-        title,
-        description,
-        status
-    ) => {
+    taskId,
+    title,
+    description,
+    status
+) => {
+  console.log("HOOK UPDATE CALLED");
+    try {
 
-        try {
-            const data = await updateTask(
-                taskId,
+        const data = await updateTask(
+            taskId,
+            {
                 title,
                 description,
                 status
-            );
+            }
+        );
 
-            setTasks(prev =>
-                prev.map(task =>
-                    task._id === taskId
-                        ? data.task
-                        : task
-                )
-            );
+        setTasks(prev =>
+            prev.map(task =>
+                task._id === taskId
+                    ? data
+                    : task
+            )
+        );
 
-        } catch (err) {
-            console.log(err);
-        }
-    };
+    } catch (err) {
+        console.log(err);
+    }
+};
 
 const handleTaskChange = async (taskId, status) => {
     try {
