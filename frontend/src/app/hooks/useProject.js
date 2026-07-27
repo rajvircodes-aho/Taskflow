@@ -64,6 +64,7 @@ export const useProject = (user) => {
 
 
     const handleDeleteProject = async (id) => {
+       
 
         try {
             await deleteProject(id);

@@ -8,7 +8,7 @@ import { useAuth } from "../hooks/useAuth";
 const ProjectsPage = () => {
   const router = useRouter();
 
-  const { fetchProjects, projects } = useProject();
+  const { fetchProjects, projects , handleDeleteProject} = useProject();
   const {handleLogout} = useAuth()
 
   useEffect(() => {
@@ -53,7 +53,7 @@ router.push("/addproject")
             <div
               key={project._id}
               
-             onClick={() => goToProject(project._id)}
+            
               className="bg-zinc-950 border border-zinc-800 rounded-2xl p-6 hover:border-red-500 transition cursor-pointer"
             >
               <div className="flex justify-between items-start">
@@ -87,8 +87,11 @@ router.push("/addproject")
                   Created 2 days ago
                 </p>
 
-                <button className="text-red-500 hover:text-red-400">
+                <button onClick={() => goToProject(project._id)} className="text-red-500 hover:text-red-400">
                   Open →
+                </button>
+                <button onClick={() => handleDeleteProject(project._id)}className="text-red-500 hover:text-red-400">
+                  delete
                 </button>
               </div>
             </div>
