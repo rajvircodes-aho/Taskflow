@@ -14,10 +14,12 @@ app.use(cors({
 const authRouter = require("./routes/auth.routes")
 const projectRouter = require("./routes/project.routes")
 const taskRouter = require("./routes/task.routes");
+const invitationRouter = require("./routes/invitation.routes")
 
 app.use("/api/auth" , authRouter)
 app.use("/projects", projectRouter);
 app.use("/api/tasks", taskRouter);
+app.use("/api/invitations", invitationRouter)
 
 
 module.exports = app;

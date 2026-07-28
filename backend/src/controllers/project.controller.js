@@ -8,6 +8,9 @@ async function createProject(req, res) {
       title,
       description,
       owner: req.user.id,
+      members:[
+        req.user._id
+    ]
     });
 
     res.status(201).json(project);
