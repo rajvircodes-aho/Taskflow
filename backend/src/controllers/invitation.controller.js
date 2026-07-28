@@ -572,8 +572,6 @@ const leaveProject = async(req,res)=>{
 
 
 
-        // Owner cannot leave
-
         if(
             project.owner.toString() === req.user._id.toString()
         ){
@@ -676,7 +674,6 @@ const cancelInvitation = async(req,res)=>{
 
 
 
-        // Check sender
 
         if(
             invitation.sender.toString()

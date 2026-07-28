@@ -1,4 +1,4 @@
-import mongoose from "mongoose";
+const mongoose = require("mongoose")
 
 const invitationSchema = new mongoose.Schema(
   {
@@ -46,6 +46,5 @@ const invitationSchema = new mongoose.Schema(
   }
 );
 
-const Invitation = mongoose.model("Invitation", invitationSchema);
 
-export default Invitation;
+module.exports = mongoose.model("invitations", invitationSchema);

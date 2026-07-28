@@ -16,59 +16,59 @@ const {
 } = require("../controllers/invitation.controller");
 
 
-const authMiddleware = require("../middleware/auth.middleware");
+const { authUser } = require("../middlewares/auth.middleware");
 
 router.post(
     "/send",
-    authMiddleware,
+   authUser,
     createInvitation
 );
 router.get(
     "/",
-    authMiddleware,
+    authUser,
     getInvitations
 );
 
 router.put(
     "/:invitationId/accept",
-    authMiddleware,
+    authUser,
     acceptInvitation
 );
 
 router.put(
     "/:invitationId/decline",
-    authMiddleware,
+    authUser,
     declineInvitation
 );
 
 
 router.get(
     "/sent",
-    authMiddleware,
+    authUser,
     getSentInvitations
 );
 
 router.delete(
     "/:invitationId/cancel",
-    authMiddleware,
+    authUser,
     cancelInvitation
 );
 
 
 router.get(
     "/project/:projectId/members",
-    authMiddleware,
+    authUser,
     getProjectMembers
 );
 
 router.delete(
     "/project/:projectId/member/:userId",
-    authMiddleware,
+    authUser,
     removeMember
 );
 router.delete(
     "/project/:projectId/leave",
-    authMiddleware,
+    authUser,
     leaveProject
 );
 
