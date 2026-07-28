@@ -15,6 +15,11 @@ const projectSchema = new mongoose.Schema({
         ref:"User",
         required: [true]
     },
+    member :{
+        type:String,
+        ref:"User",
+    }
+    
     
 })
 

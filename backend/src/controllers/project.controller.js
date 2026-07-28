@@ -22,7 +22,8 @@ async function getProjects(req, res) {
     console.log("Logged in user:", req.user);``
 
     const projects = await Project.find({
-        owner: req.user.id
+        owner: req.user.id,
+       
     });
 
     res.json(projects);
@@ -31,7 +32,8 @@ async function getProject(req, res) {
 
     const project = await Project.findOne({
         _id: req.params.id,
-        owner: req.user.id
+        owner: req.user.id,
+        member: req.user.id
     });
 
     if(!project){
@@ -48,6 +50,7 @@ async function updateProject(req,res){
         {
             _id:req.params.id,
             owner:req.user.id
+
         },
         req.body,
         {
