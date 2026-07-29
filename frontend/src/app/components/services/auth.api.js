@@ -202,3 +202,127 @@ return response.data;
 
 };
 
+export async function createInvitation(projectId, email) {
+    try {
+        const response = await api.post("/api/invitations/send", {
+            projectId,
+            email,
+        });
+
+        return response.data;
+    } catch (err) {
+        console.log(err);
+        throw err;
+    }
+}
+
+
+ 
+export async function getInvitations() {
+    try {
+        const response = await api.get("/api/invitations");
+
+        return response.data;
+    } catch (err) {
+        console.log(err);
+        throw err;
+    }
+}
+
+
+
+export async function getSentInvitations() {
+    try {
+        const response = await api.get("/api/invitations/sent");
+
+        return response.data;
+    } catch (err) {
+        console.log(err);
+        throw err;
+    }
+}
+
+export async function acceptInvitation(invitationId) {
+    try {
+        const response = await api.put(
+            `/api/invitations/${invitationId}/accept`
+        );
+
+        return response.data;
+    } catch (err) {
+        console.log(err);
+        throw err;
+    }
+}
+
+export async function declineInvitation(invitationId) {
+    try {
+        const response = await api.put(
+            `/api/invitations/${invitationId}/decline`
+        );
+
+        return response.data;
+    } catch (err) {
+        console.log(err);
+        throw err;
+    }
+}
+
+
+export async function cancelInvitation(invitationId) {
+    try {
+        const response = await api.delete(
+            `/api/invitations/${invitationId}/cancel`
+        );
+
+        return response.data;
+    } catch (err) {
+        console.log(err);
+        throw err;
+    }
+}
+
+
+
+export async function getProjectMembers(projectId) {
+    try {
+        const response = await api.get(
+            `/api/invitations/project/${projectId}/members`
+        );
+
+        return response.data;
+    } catch (err) {
+        console.log(err);
+        throw err;
+    }
+}
+
+
+
+export async function removeMember(projectId, userId) {
+    try {
+        const response = await api.delete(
+            `/api/invitations/project/${projectId}/member/${userId}`
+        );
+
+        return response.data;
+    } catch (err) {
+        console.log(err);
+        throw err;
+    }
+}
+
+
+
+export async function leaveProject(projectId) {
+    try {
+        const response = await api.delete(
+            `/api/invitations/project/${projectId}/leave`
+        );
+
+        return response.data;
+    } catch (err) {
+        console.log(err);
+        throw err;
+    }
+}
