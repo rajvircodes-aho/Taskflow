@@ -202,17 +202,24 @@ return response.data;
 
 };
 
-export async function createInvitation(projectId, email) {
+export async function createInvitation({projectId, email}) {
     try {
-        const response = await api.post("/api/invitations/send", {
-            projectId,
-            email,
-        });
+
+        const response = await api.post(
+            "/api/invitations/send",
+            {
+                projectId,
+                email,
+            }
+        );
 
         return response.data;
-    } catch (err) {
+
+    } catch(err){
+
         console.log(err);
         throw err;
+
     }
 }
 

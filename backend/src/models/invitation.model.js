@@ -10,13 +10,13 @@ const invitationSchema = new mongoose.Schema(
 
     sender: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
+      ref: "users",
       required: true,
     },
 
     receiver: {
       type: mongoose.Schema.Types.ObjectId,
-      ref: "User",
+      ref: "users",
       required: true,
     },
 
@@ -47,4 +47,4 @@ const invitationSchema = new mongoose.Schema(
 );
 
 
-module.exports = mongoose.model("invitations", invitationSchema);
+module.exports = mongoose.model("Invitation", invitationSchema);

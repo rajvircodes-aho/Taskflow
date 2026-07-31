@@ -26,9 +26,11 @@ export const useInvitation = (user) => {
 
         try {
             const data = await getInvitations();
-            setInvitations(data);
+            console.log("FRONTEND INVITES:", data);
+            setInvitations(data.invitations);
         } catch (err) {
             console.log(err);
+            return [];
         } finally {
             setLoading(false);
         }

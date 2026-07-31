@@ -5,7 +5,7 @@ const Project = require("../models/project.model");
 
 
 const createInvitation = async (req, res) => {
-
+   
     try {
 
         const { email, projectId } = req.body;
@@ -25,8 +25,6 @@ const createInvitation = async (req, res) => {
                 message: "Project not found"
             });
         }
-
-
 
         const isOwner = 
             project.owner.toString() === req.user._id.toString();
@@ -132,8 +130,7 @@ const createInvitation = async (req, res) => {
     } catch (error) {
 
 
-        console.log("Create Invitation Error:", error);
-
+        
 
         return res.status(500).json({
 
@@ -150,7 +147,7 @@ const createInvitation = async (req, res) => {
 const getInvitations = async (req, res) => {
 
     try {
-
+  console.log("CURRENT USER:", req.user._id);
         const invitations = await Invitation.find({
 
             receiver: req.user._id,
@@ -158,9 +155,10 @@ const getInvitations = async (req, res) => {
             status:"pending"
 
         })
+        
         .populate("project", "title description")
         .populate("sender", "name email");
-
+  console.log("FOUND INVITES:", invitations);
         return res.status(200).json({
 
             message:"Invitations fetched successfully",
@@ -170,8 +168,6 @@ const getInvitations = async (req, res) => {
         });
 
     } catch(error){
-
-        console.log("Get Invitations Error:", error);
 
         return res.status(500).json({
 
