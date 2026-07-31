@@ -24,6 +24,9 @@ const Page = () => {
   const router = useRouter();
 
   const { projectId } = useParams();
+  const openInvite = ()=>{
+   router.push(`/homepage/${projectId}/sendInvite`)
+  }
 
  function handleDragEnd(event) {
 
@@ -210,6 +213,10 @@ console.log(
           >
             Projects
           </button>
+
+           <button onClick={openInvite} className="bg-red-600 hover:bg-red-700 transition px-6 py-2 rounded-xl font-semibold">
+         Invite
+        </button>
 
 
 

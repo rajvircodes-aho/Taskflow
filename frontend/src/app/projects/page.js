@@ -22,11 +22,18 @@ const ProjectsPage = () => {
   const openAdd = () =>{
 router.push("/addproject")
   }
-
+  
+  const showInvites = () =>{
+    console.log("clicked");
+router.push("/showinvites")
+  }
   return (
     <div className="min-h-screen bg-black text-white">
       <nav className="flex items-center justify-between px-10 py-6 border-b border-zinc-800">
         <h1 className="text-3xl font-bold text-red-500">Taskflow</h1>
+         <button onClick={showInvites}className="bg-red-600 hover:bg-red-700 transition px-6 py-2 rounded-xl font-semibold">
+          📧
+        </button>
 
         <button onClick={handleLogout}className="bg-red-600 hover:bg-red-700 transition px-6 py-2 rounded-xl font-semibold">
           Logout

@@ -21,8 +21,6 @@ export const useInvitation = (user) => {
     const [members, setMembers] = useState([]);
     const [loading, setLoading] = useState(false);
 
-  
-
     const fetchInvitations = async () => {
         setLoading(true);
 
@@ -36,8 +34,6 @@ export const useInvitation = (user) => {
         }
     };
 
-
-
     const fetchSentInvitations = async () => {
         try {
             const data = await getSentInvitations();
@@ -46,8 +42,6 @@ export const useInvitation = (user) => {
             console.log(err);
         }
     };
-
-
 
     const handleCreateInvitation = async (projectId, email) => {
         try {
@@ -64,8 +58,6 @@ export const useInvitation = (user) => {
         }
     };
 
-
-
     const handleAcceptInvitation = async (invitationId) => {
         try {
             await acceptInvitation(invitationId);
@@ -77,7 +69,6 @@ export const useInvitation = (user) => {
             console.log(err);
         }
     };
-
 
     const handleDeclineInvitation = async (invitationId) => {
         try {
@@ -91,8 +82,6 @@ export const useInvitation = (user) => {
         }
     };
 
-
-
     const handleCancelInvitation = async (invitationId) => {
         try {
             await cancelInvitation(invitationId);
@@ -105,8 +94,6 @@ export const useInvitation = (user) => {
         }
     };
 
-
-
     const fetchProjectMembers = async (projectId) => {
         try {
             const data = await getProjectMembers(projectId);
@@ -115,8 +102,6 @@ export const useInvitation = (user) => {
             console.log(err);
         }
     };
-
-
 
     const handleRemoveMember = async (projectId, userId) => {
         try {
@@ -129,8 +114,6 @@ export const useInvitation = (user) => {
             console.log(err);
         }
     };
-
-   
 
     const handleLeaveProject = async (projectId) => {
         try {
@@ -153,15 +136,12 @@ export const useInvitation = (user) => {
 
     return {
         loading,
-
         invitations,
         sentInvitations,
         members,
-
         fetchInvitations,
         fetchSentInvitations,
         fetchProjectMembers,
-
         handleCreateInvitation,
         handleAcceptInvitation,
         handleDeclineInvitation,
