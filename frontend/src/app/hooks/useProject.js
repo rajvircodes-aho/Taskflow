@@ -15,10 +15,7 @@ export const useProject = (user) => {
         try {
             const data = await createProject(title, description);
 
-            setProjects(prev => [
-                ...prev,
-                data
-            ]);
+            setProjects(data)
 
         } catch(err) {
             console.log(err);

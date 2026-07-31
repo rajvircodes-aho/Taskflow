@@ -20,6 +20,7 @@ app.use("/api/auth" , authRouter)
 app.use("/projects", projectRouter);
 app.use("/api/tasks", taskRouter);
 app.use("/api/invitations", invitationRouter)
+console.log("Invitation route mounted");
 
 
 module.exports = app;

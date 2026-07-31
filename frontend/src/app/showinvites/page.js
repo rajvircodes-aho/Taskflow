@@ -8,8 +8,8 @@ export default function Invitations() {
   const {
     invitations,
     fetchInvitations,
-    acceptInvitation,
-    declineInvitation,
+    handleAcceptInvitation,
+    handleDeclineInvitation,
     loading
   } = useInvitation();
 
@@ -27,7 +27,7 @@ export default function Invitations() {
 
     try {
 
-      await acceptInvitation(id);
+      await handleAcceptInvitation(id);
 
       fetchInvitations();
 
@@ -45,7 +45,7 @@ export default function Invitations() {
 
     try {
 
-      await declineInvitation(id);
+      await handleDeclineInvitation(id);
 
       fetchInvitations();
 
