@@ -8,6 +8,7 @@ import { DndContext } from "@dnd-kit/core";
 import Column from "@/app/components/column";
 import {arrayMove} from "@dnd-kit/sortable";
 import { reorderTasks } from "@/app/components/services/auth.api";
+import { useInvitation } from "@/app/hooks/useInvitation";
 
 import {
     SortableContext,
@@ -21,13 +22,20 @@ const Page = () => {
 
   const { handleLogout } = useAuth();
 
+
+
   const router = useRouter();
+  const {handleLeaveProject} = useInvitation()
 
   const { projectId } = useParams();
   const openInvite = ()=>{
    router.push(`/homepage/${projectId}/sendInvite`)
   }
-
+  
+ const leaveProject = async ()=>{
+  await handleLeaveProject(projectId);
+  router.push("/projects");
+ }
  function handleDragEnd(event) {
 
   const { active, over } = event;
@@ -217,6 +225,10 @@ console.log(
            <button onClick={openInvite} className="bg-red-600 hover:bg-red-700 transition px-6 py-2 rounded-xl font-semibold">
          Invite
         </button>
+         <button onClick={leaveProject} className="bg-red-600 hover:bg-red-700 transition px-6 py-2 rounded-xl font-semibold">
+        Leave
+        </button>
+
 
 
 
