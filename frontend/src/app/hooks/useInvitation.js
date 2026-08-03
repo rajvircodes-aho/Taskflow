@@ -99,7 +99,7 @@ export const useInvitation = (user) => {
     const fetchProjectMembers = async (projectId) => {
         try {
             const data = await getProjectMembers(projectId);
-            setMembers(data);
+            setMembers(data.members);
         } catch (err) {
             console.log(err);
         }
