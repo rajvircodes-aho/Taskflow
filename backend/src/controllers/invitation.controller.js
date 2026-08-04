@@ -617,8 +617,8 @@ const getSentInvitations = async(req,res)=>{
 
         const invitations = await Invitation.find({
 
-            sender:req.user._id
-
+            sender:req.user._id,
+            status: "pending"
         })
         .populate("receiver","name email")
         .populate("project","title");

@@ -163,7 +163,9 @@ console.log(
   }
 }, [projectId]);
 
-
+ const showInvitation = () => {
+    router.push(`/homepage/${projectId}/sentInvitations`);
+  };
 
   const addTask = () => {
     router.push(`/homepage/${projectId}/addtask`);
@@ -204,7 +206,12 @@ console.log(
 
 
         <div className="flex gap-4">
-
+  <button
+            onClick={showInvitation}
+            className="px-5 py-2 rounded-lg bg-red-600 hover:bg-red-700 transition font-medium"
+          >
+           💌
+          </button>
 
           <button
             onClick={addTask}

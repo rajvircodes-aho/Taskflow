@@ -39,7 +39,7 @@ export const useInvitation = (user) => {
     const fetchSentInvitations = async () => {
         try {
             const data = await getSentInvitations();
-            setSentInvitations(data);
+            setSentInvitations(data.invitations);
         } catch (err) {
             console.log(err);
         }

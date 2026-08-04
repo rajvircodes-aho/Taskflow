@@ -77,17 +77,7 @@ router.push("/showinvites")
                 {project.description}
               </p>
 
-              <div className="flex gap-6 mt-6 text-sm text-zinc-400">
-                <div>
-                  <p className="text-white font-bold text-lg">12</p>
-                  Tasks
-                </div>
-
-                <div>
-                  <p className="text-white font-bold text-lg">5</p>
-                  Members
-                </div>
-              </div>
+              
 
               <div className="mt-8 flex justify-between items-center">
                 <p className="text-xs text-zinc-500">
