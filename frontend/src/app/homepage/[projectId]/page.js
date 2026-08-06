@@ -63,7 +63,6 @@ const Page = () => {
 
 }, [projectId]);
 
-
 useEffect(() => {
 
     socket.on(
@@ -107,15 +106,35 @@ useEffect(() => {
     );
 
 
+    socket.on(
+        "taskDeleted",
+        (taskId) => {
+
+            console.log(
+                "Realtime task deleted:",
+                taskId
+            );
+
+
+            setTasks((prevTasks) =>
+                prevTasks.filter(
+                    (task) => task._id !== taskId
+                )
+            );
+
+        }
+    );
+
+
     return () => {
 
         socket.off("taskCreated");
         socket.off("taskUpdated");
+        socket.off("taskDeleted");
 
     };
 
 }, []);
-
 
  function handleDragEnd(event) {
 

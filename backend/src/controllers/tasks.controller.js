@@ -115,6 +115,8 @@ console.log("BODY:", req.body);
 }
 
 
+
+
 async function deleteTask(req, res) {
     try {
 
@@ -128,7 +130,19 @@ async function deleteTask(req, res) {
         }
 
 
+        const projectId = task.project.toString();
+        const taskId = task._id.toString();
+
+
         await task.deleteOne();
+
+
+        const io = getIO();
+
+        io.to(projectId).emit(
+            "taskDeleted",
+            taskId
+        );
 
 
         res.json({
@@ -137,6 +151,8 @@ async function deleteTask(req, res) {
 
 
     } catch (error) {
+
+        console.log(error);
 
         res.status(500).json({
             message: error.message
