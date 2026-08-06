@@ -85,14 +85,36 @@ useEffect(() => {
     );
 
 
+    socket.on(
+        "taskUpdated",
+        (updatedTask) => {
+
+            console.log(
+                "Realtime task updated:",
+                updatedTask
+            );
+
+
+            setTasks((prevTasks) =>
+                prevTasks.map((task) =>
+                    task._id === updatedTask._id
+                        ? updatedTask
+                        : task
+                )
+            );
+
+        }
+    );
+
+
     return () => {
 
         socket.off("taskCreated");
+        socket.off("taskUpdated");
 
     };
 
 }, []);
-
 
 
  function handleDragEnd(event) {

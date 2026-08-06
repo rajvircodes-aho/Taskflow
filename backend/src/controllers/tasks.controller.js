@@ -95,7 +95,12 @@ console.log("BODY:", req.body);
 
 
         await task.save();
+ const io = getIO();
 
+        io.to(task.project.toString()).emit(
+            "taskUpdated",
+            task
+        );
 
         res.json(task);
 
