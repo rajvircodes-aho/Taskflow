@@ -9,6 +9,7 @@ import Column from "@/app/components/column";
 import {arrayMove} from "@dnd-kit/sortable";
 import { reorderTasks } from "@/app/components/services/auth.api";
 import { useInvitation } from "@/app/hooks/useInvitation";
+import socket from "@/app/socket/socket";
 
 import {
     SortableContext,
@@ -36,6 +37,64 @@ const Page = () => {
   await handleLeaveProject(projectId);
   router.push("/projects");
  }
+
+
+
+ useEffect(() => {
+
+    if(projectId){
+
+        socket.emit(
+            "joinProject",
+            projectId
+        );
+
+    }
+
+
+    return () => {
+
+        socket.emit(
+            "leaveProject",
+            projectId
+        );
+
+    };
+
+}, [projectId]);
+
+
+useEffect(() => {
+
+    socket.on(
+        "taskCreated",
+        (newTask) => {
+
+            console.log(
+                "Realtime task received:",
+                newTask
+            );
+
+
+            setTasks((prevTasks) => [
+                ...prevTasks,
+                newTask
+            ]);
+
+        }
+    );
+
+
+    return () => {
+
+        socket.off("taskCreated");
+
+    };
+
+}, []);
+
+
+
  function handleDragEnd(event) {
 
   const { active, over } = event;

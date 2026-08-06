@@ -1,5 +1,5 @@
 const Task = require("../models/task.model");
-
+const { getIO } = require("../socket/socket");
 
 async function createTask(req, res) {
     try {
@@ -13,6 +13,14 @@ const count = await Task.countDocuments({ project });
             createdBy: req.user.id,
             position:count
         });
+
+          const io = getIO();
+
+        io.to(project).emit(
+            "taskCreated",
+            task
+        );
+        console.log("Sending taskCreated:", project);
 
         res.status(201).json(task);
 
