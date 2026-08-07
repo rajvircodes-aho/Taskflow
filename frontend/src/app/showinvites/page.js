@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { useInvitation } from "../hooks/useInvitation";
-
+import socket from "../socket/socket";
 export default function Invitations() {
 
   const {
@@ -10,7 +10,8 @@ export default function Invitations() {
     fetchInvitations,
     handleAcceptInvitation,
     handleDeclineInvitation,
-    loading
+    loading,
+    setInvitations
   } = useInvitation();
 
 
@@ -20,7 +21,22 @@ export default function Invitations() {
     fetchInvitations();
 
   }, []);
+useEffect(() => {
 
+    socket.on(
+        "newInvitation",
+        (invitation)=>{
+
+            setInvitations(prev=>[
+                ...prev,
+                invitation
+            ]);
+
+        }
+    );
+
+
+},[]);
 
 
   const handleAccept = async (id) => {

@@ -88,6 +88,7 @@ export const useProject = (user) => {
     return {
         projects,
         loading,
+        setProjects,
         fetchProjects,
         handleCreateProject,
         handleUpdateProject,

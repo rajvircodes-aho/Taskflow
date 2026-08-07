@@ -1,20 +1,61 @@
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useEffectEvent } from "react";
 import { useRouter } from "next/navigation";
 import { useProject } from "../hooks/useProject";
 import { useAuth } from "../hooks/useAuth";
+import socket from "../socket/socket";
 
 const ProjectsPage = () => {
   const router = useRouter();
 
-  const { fetchProjects, projects , handleDeleteProject} = useProject();
+const { 
+    fetchProjects, 
+    projects,
+    setProjects,
+    handleDeleteProject
+} = useProject();
   const {handleLogout} = useAuth()
+
 
   useEffect(() => {
     fetchProjects();
   }, []);
 
+  useEffect(() => {
+
+    socket.on(
+        "projectRemoved",
+        ({projectId}) => {
+
+            console.log(
+                "Project removed:",
+                projectId
+            );
+
+
+            setProjects((prevProjects)=>
+                prevProjects.filter(
+                    project =>
+                    project._id !== projectId
+                )
+            );
+
+        }
+    );
+
+
+    return () => {
+
+        socket.off("projectRemoved");
+
+    };
+
+
+}, []);
+
+
+  
   const goToProject = (id) => {
     router.push(`/homepage/${id}`)
 };

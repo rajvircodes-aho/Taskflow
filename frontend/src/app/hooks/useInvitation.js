@@ -149,6 +149,8 @@ export const useInvitation = (user) => {
         handleDeclineInvitation,
         handleCancelInvitation,
         handleRemoveMember,
-        handleLeaveProject
+        handleLeaveProject,
+        setInvitations,
+        setMembers
     };
 };

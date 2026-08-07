@@ -1,7 +1,7 @@
 const Invitation = require ("../models/invitation.model")
 const User = require("../models/user.model");
 const Project = require("../models/project.model");
-
+const { getIO } = require("../socket/socket");
 
 
 const createInvitation = async (req, res) => {
@@ -115,7 +115,12 @@ const createInvitation = async (req, res) => {
         });
 
 
-      
+      const io = getIO();
+
+io.to(invitedUser._id.toString()).emit(
+    "newInvitation",
+    invitation
+);
 
         return res.status(201).json({
 
@@ -286,7 +291,15 @@ const acceptInvitation = async (req, res) => {
 
         await invitation.save();
 
+const io = getIO();
 
+io.to(invitation.project.toString()).emit(
+    "memberAdded",
+    {
+        userId: req.user._id,
+        projectId: invitation.project
+    }
+);
 
       
 
@@ -373,7 +386,12 @@ const declineInvitation = async (req, res) => {
         await invitation.save();
 
 
+const io = getIO();
 
+io.to(invitation.sender.toString()).emit(
+    "invitationDeclined",
+    invitation
+);
 
 
         return res.status(200).json({
@@ -523,7 +541,22 @@ const removeMember = async(req,res)=>{
 
         await project.save();
 
+const io = getIO();
 
+io.to(projectId).emit(
+    "memberRemoved",
+    {
+        userId,
+        projectId
+    }
+);
+
+io.to(userId.toString()).emit(
+    "projectRemoved",
+    {
+        projectId
+    }
+);
 
         return res.status(200).json({
 
@@ -591,7 +624,15 @@ const leaveProject = async(req,res)=>{
         await project.save();
 
 
+const io = getIO();
 
+io.to(projectId).emit(
+    "memberLeft",
+    {
+        userId: req.user._id,
+        projectId
+    }
+);
         return res.status(200).json({
 
             message:"You left the project"

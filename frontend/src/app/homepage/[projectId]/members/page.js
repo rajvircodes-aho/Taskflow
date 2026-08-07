@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { useRouter, useParams } from "next/navigation";
 import { useInvitation } from "@/app/hooks/useInvitation";
-
+import socket from "@/app/socket/socket";
 export default function MembersPage() {
 
     const router = useRouter();
@@ -11,6 +11,7 @@ export default function MembersPage() {
 
     const {
         members,
+        setMembers,
         fetchProjectMembers,
         handleRemoveMember
     } = useInvitation();
@@ -22,6 +23,74 @@ export default function MembersPage() {
         }
 
     }, [projectId]);
+
+    useEffect(() => {
+
+    socket.on(
+        "memberLeft",
+        ({ userId }) => {
+
+            console.log(
+                "Member left:",
+                userId
+            );
+
+
+            setMembers((prevMembers) =>
+                prevMembers.filter(
+                    member => member._id !== userId
+                )
+            );
+
+        }
+    );
+
+
+    socket.on(
+        "memberRemoved",
+        ({ userId }) => {
+
+            console.log(
+                "Member removed:",
+                userId
+            );
+
+
+            setMembers((prevMembers) =>
+                prevMembers.filter(
+                    member => member._id !== userId
+                )
+            );
+
+        }
+    );
+
+
+    socket.on(
+        "memberAdded",
+        () => {
+
+            console.log(
+                "Member added"
+            );
+
+
+            fetchProjectMembers(projectId);
+
+        }
+    );
+
+
+    return () => {
+
+        socket.off("memberLeft");
+        socket.off("memberRemoved");
+        socket.off("memberAdded");
+
+    };
+
+
+}, [projectId]);
 
     return (
 
