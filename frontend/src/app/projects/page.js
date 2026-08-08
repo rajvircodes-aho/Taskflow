@@ -1,6 +1,9 @@
+
+
+
 "use client";
 
-import React, { useEffect, useEffectEvent } from "react";
+import React, { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { useProject } from "../hooks/useProject";
 import { useAuth } from "../hooks/useAuth";
@@ -9,133 +12,320 @@ import socket from "../socket/socket";
 const ProjectsPage = () => {
   const router = useRouter();
 
-const { 
-    fetchProjects, 
+  const {
+    fetchProjects,
     projects,
     setProjects,
-    handleDeleteProject
-} = useProject();
-  const {handleLogout} = useAuth()
+    handleDeleteProject,
+  } = useProject();
+
+  const { handleLogout } = useAuth();
+
 
 
   useEffect(() => {
     fetchProjects();
   }, []);
 
+
+
   useEffect(() => {
+    const handleProjectRemoved = ({ projectId }) => {
+      console.log(
+        "Project removed:",
+        projectId
+      );
 
-    socket.on(
-        "projectRemoved",
-        ({projectId}) => {
-
-            console.log(
-                "Project removed:",
-                projectId
-            );
-
-
-            setProjects((prevProjects)=>
-                prevProjects.filter(
-                    project =>
-                    project._id !== projectId
-                )
-            );
-
-        }
-    );
-
-
-    return () => {
-
-        socket.off("projectRemoved");
-
+      setProjects((prevProjects) =>
+        prevProjects.filter(
+          (project) =>
+            project._id !== projectId
+        )
+      );
     };
 
+    const handleProjectCreated = (
+      newProject
+    ) => {
+      console.log(
+        "Project created:",
+        newProject
+      );
 
-}, []);
+      setProjects((prevProjects) => {
+        const alreadyExists =
+          prevProjects.some(
+            (project) =>
+              project._id ===
+              newProject._id
+          );
+
+        if (alreadyExists) {
+          return prevProjects;
+        }
+
+        return [
+          ...prevProjects,
+          newProject,
+        ];
+      });
+    };
+
+    const handleProjectUpdated = (
+      updatedProject
+    ) => {
+      console.log(
+        "Project updated:",
+        updatedProject
+      );
+
+      setProjects((prevProjects) =>
+        prevProjects.map((project) =>
+          project._id ===
+          updatedProject._id
+            ? updatedProject
+            : project
+        )
+      );
+    };
+
+    socket.on(
+      "projectRemoved",
+      handleProjectRemoved
+    );
+
+    socket.on(
+      "projectCreated",
+      handleProjectCreated
+    );
+
+    socket.on(
+      "projectUpdated",
+      handleProjectUpdated
+    );
+
+    return () => {
+      socket.off(
+        "projectRemoved",
+        handleProjectRemoved
+      );
+
+      socket.off(
+        "projectCreated",
+        handleProjectCreated
+      );
+
+      socket.off(
+        "projectUpdated",
+        handleProjectUpdated
+      );
+    };
+  }, [setProjects]);
 
 
-  
+
   const goToProject = (id) => {
-    router.push(`/homepage/${id}`)
-};
+    router.push(`/homepage/${id}`);
+  };
 
-  const openAdd = () =>{
-router.push("/addproject")
-  }
-  
-  const showInvites = () =>{
-    console.log("clicked");
-router.push("/showinvites")
-  }
+  const openAdd = () => {
+    router.push("/addproject");
+  };
+
+  const showInvites = () => {
+    router.push("/showinvites");
+  };
+
+
+
   return (
-    <div className="min-h-screen bg-black text-white">
-      <nav className="flex items-center justify-between px-10 py-6 border-b border-zinc-800">
-        <h1 className="text-3xl font-bold text-red-500">Taskflow</h1>
-         <button onClick={showInvites}className="bg-red-600 hover:bg-red-700 transition px-6 py-2 rounded-xl font-semibold">
-          📧
-        </button>
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 via-white to-purple-50">
 
-        <button onClick={handleLogout}className="bg-red-600 hover:bg-red-700 transition px-6 py-2 rounded-xl font-semibold">
-          Logout
-        </button>
-      </nav>
 
-      <main className="px-10 py-12">
-        <div className="flex justify-between items-center mb-10">
-          <div>
-            <h2 className="text-4xl font-bold">Your Projects</h2>
 
-            <p className="text-zinc-400 mt-2">
-              Manage and organize all your projects
-            </p>
+      <nav className="border-b border-gray-200 bg-white">
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
+
+          <div className="flex items-center">
+
+            <div className="rounded-xl bg-gradient-to-r from-green-500 to-purple-600 px-4 py-2 shadow-md shadow-purple-500/10">
+
+              <h1 className="text-xl font-extrabold tracking-tight text-white">
+                Taskflow
+              </h1>
+
+            </div>
+
           </div>
 
-          <button onClick={openAdd} className="bg-red-600 hover:bg-red-700 px-6 py-3 rounded-xl font-semibold transition">
+
+          <div className="flex w-full gap-3 sm:w-auto">
+
+            <button
+              onClick={showInvites}
+              className="flex flex-1 items-center justify-center rounded-xl border border-gray-200 bg-white px-5 py-2.5 text-sm font-semibold text-gray-700 shadow-sm transition-all hover:-translate-y-0.5 hover:border-purple-300 hover:text-purple-600 hover:shadow-md sm:flex-none"
+            >
+              📧
+
+              <span className="ml-2 hidden sm:inline">
+                Invitations
+              </span>
+            </button>
+
+
+            <button
+              onClick={handleLogout}
+              className="flex-1 rounded-xl bg-gradient-to-r from-green-500 to-purple-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-purple-500/20 transition-all hover:-translate-y-0.5 hover:from-green-600 hover:to-purple-700 hover:shadow-lg sm:flex-none"
+            >
+              Logout
+            </button>
+
+          </div>
+
+        </div>
+      </nav>
+
+
+
+      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
+
+    
+
+        <div className="mb-8 flex flex-col gap-5 sm:mb-10 sm:flex-row sm:items-center sm:justify-between">
+
+          <div>
+
+            <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+              Your Projects
+            </h2>
+
+            <p className="mt-2 text-sm text-gray-500 sm:text-base">
+              Manage and organize all your projects
+            </p>
+
+          </div>
+
+
+          <button
+            onClick={openAdd}
+            className="w-full rounded-xl bg-gradient-to-r from-green-500 via-emerald-500 to-purple-600 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-purple-500/20 transition-all hover:-translate-y-0.5 hover:from-green-600 hover:to-purple-700 hover:shadow-xl hover:shadow-purple-500/25 sm:w-auto"
+          >
             + Create Project
           </button>
+
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {projects.map((project) => (
-            <div
-              key={project._id}
-              
-            
-              className="bg-zinc-950 border border-zinc-800 rounded-2xl p-6 hover:border-red-500 transition cursor-pointer"
+
+   
+
+        {projects.length === 0 ? (
+
+
+          <div className="rounded-2xl border border-dashed border-gray-300 bg-white px-6 py-16 text-center shadow-sm">
+
+            <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-r from-green-100 to-purple-100">
+              <span className="text-2xl">
+                📁
+              </span>
+            </div>
+
+            <h3 className="text-lg font-bold text-gray-900">
+              No projects yet
+            </h3>
+
+            <p className="mt-2 text-sm text-gray-500">
+              Create your first project and start managing your work.
+            </p>
+
+            <button
+              onClick={openAdd}
+              className="mt-5 rounded-xl bg-gradient-to-r from-green-500 to-purple-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition hover:from-green-600 hover:to-purple-700"
             >
-              <div className="flex justify-between items-start">
-                <h3 className="text-2xl font-bold">
-                  {project.title}
-                </h3>
+              Create your first project
+            </button>
 
-                <span className="bg-red-500/10 text-red-500 text-sm px-3 py-1 rounded-full">
-                  Active
-                </span>
-              </div>
+          </div>
 
-              <p className="text-zinc-400 mt-4">
-                {project.description}
-              </p>
+        ) : (
+  
 
-              
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 
-              <div className="mt-8 flex justify-between items-center">
-                <p className="text-xs text-zinc-500">
-                  Created 2 days ago
+            {projects.map((project) => (
+
+              <div
+                key={project._id}
+                className="group flex min-h-[230px] flex-col rounded-2xl border border-gray-200 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-purple-300 hover:shadow-xl hover:shadow-purple-500/10 sm:p-6"
+              >
+
+    
+
+                <div className="flex items-start justify-between gap-3">
+
+                  <h3 className="line-clamp-2 text-xl font-bold text-gray-900 sm:text-2xl">
+                    {project.title}
+                  </h3>
+
+                  <span className="shrink-0 rounded-full bg-green-50 px-3 py-1 text-xs font-semibold text-green-600">
+                    Active
+                  </span>
+
+                </div>
+
+
+
+                <p className="mt-4 line-clamp-3 text-sm leading-6 text-gray-500">
+                  {project.description}
                 </p>
 
-                <button onClick={() => goToProject(project._id)} className="text-red-500 hover:text-red-400">
-                  Open →
-                </button>
-                <button onClick={() => handleDeleteProject(project._id)}className="text-red-500 hover:text-red-400">
-                  delete
-                </button>
+
+      
+
+                <div className="mt-auto pt-6">
+
+                  <p className="mb-4 text-xs text-gray-400">
+                    {project.createdAt}
+                  </p>
+
+                  <div className="flex items-center justify-between gap-3">
+
+                    <button
+                      onClick={() =>
+                        goToProject(
+                          project._id
+                        )
+                      }
+                      className="rounded-lg bg-gradient-to-r from-green-500 to-purple-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:from-green-600 hover:to-purple-700"
+                    >
+                      Open →
+                    </button>
+
+
+                    <button
+                      onClick={() =>
+                        handleDeleteProject(
+                          project._id
+                        )
+                      }
+                      className="rounded-lg px-3 py-2 text-sm font-semibold text-red-500 transition hover:bg-red-50 hover:text-red-600"
+                    >
+                      Delete
+                    </button>
+
+                  </div>
+
+                </div>
+
               </div>
-            </div>
-          ))}
-        </div>
+
+            ))}
+
+          </div>
+
+        )}
+
       </main>
+
     </div>
   );
 };

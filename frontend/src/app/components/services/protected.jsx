@@ -17,8 +17,7 @@ export default function Protected({ children }) {
   if (loading) {
     return <h1>Loading...</h1>;
   }
-console.log("Loading:", loading);
-console.log("User:", user);
+
 
   return children;
 }
